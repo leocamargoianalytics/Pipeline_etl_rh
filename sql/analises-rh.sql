@@ -1,0 +1,39 @@
+USE projects_rh;
+SELECT
+    id_departamento,
+    departamento,
+    COUNT(id_funcionario) AS total_funcionarios,
+    ROUND(SUM(salario),2) AS folha_salarial_total,
+    ROUND(AVG(salario),2) AS media_salarial
+FROM funcionarios
+GROUP BY id_departamento, departamento
+ORDER BY folha_salarial_total DESC;
+
+SELECT
+    cargo,
+    count(*) AS qtd_colaboradores,
+    MIN(salario) AS menor_salario,
+    ROUND(AVG(salario),2) AS salario_medio,
+    MAX(salario) AS maior_salario
+FROM funcionarios
+GROUP BY cargo
+ORDER BY salario_medio DESC;
+
+SELECT
+    YEAR(data_admissao) AS ano_admissao,
+    COUNT(*) AS novas_contratacoes,
+    ROUND(SUM(salario),2) AS impacto_folha_anual
+FROM funcionarios
+GROUP BY YEAR(data_admissao)
+ORDER BY ano_admissao ASC;
+
+SELECT
+    id_funcionario,
+    CONCAT(nome, ' ', sobrenome) AS nome_completo,
+    cargo,
+    departamento,
+    salario,
+    data_admissao
+FROM funcionarios
+ORDER BY salario DESC
+LIMIT 10;
