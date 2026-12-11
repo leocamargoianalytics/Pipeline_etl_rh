@@ -46,3 +46,24 @@ ON DUPLICATE KEY UPDATE
     orcamento_mensal = VALUES(orcamento_mensal),
     atualizado_em = CURRENT_TIMESTAMP;
 
+-- Camada Semântica (Missão 3): View Executiva de Orçado vs. Realizado para o Power BI
+CREATE OR REPLACE VIEW vw_orcado_realizado_rh AS
+SELECT
+    f.id_departamento,
+    f.departamento,
+    COUNT(f.id_funcionario) AS total_funcionarios,
+    ROUND(SUM(f.salario), 2) AS folha_realizada,
+    o.orcamento_mensal AS orcamento_aprovado,
+    ROUND(o.orcamento_mensal - SUM(f.salario), 2) AS saldo_orcamento,
+    CASE
+        WHEN SUM(f.salario) > o.orcamento_mensal THEN '🔴 Estouro de Orçamento'
+        ELSE '🟢 Dentro do Orçamento'
+    END AS status_orcamento
+FROM funcionarios f
+LEFT JOIN orcamento_departamentos o
+    ON f.id_departamento = o.id_departamento
+GROUP BY
+    f.id_departamento,
+    f.departamento,
+    o.orcamento_mensal;
+

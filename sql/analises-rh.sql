@@ -66,3 +66,6 @@ LEFT JOIN orcamento_departamentos o
     ON f.id_departamento = o.id_departamento
 GROUP BY f.id_departamento, f.departamento, o.orcamento_mensal
 ORDER BY saldo_orcamento ASC;
+
+SELECT * FROM vw_orcado_realizado_rh
+ORDER BY saldo_orcamento ASC;
