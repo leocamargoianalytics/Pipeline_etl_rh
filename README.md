@@ -32,11 +32,11 @@ projects_rh/
 1. ** Folha Salarial e Headcount por departamento:
 ** Visão de centros de Custos ('SUM', 'COUNT','AVG','GROUPBY')
 
-2. ** Amplitude Dalarial por cargo:
+2. ** Amplitude Salarial por cargo:
 ** Piso, média de teto remuneratório ('MIN','AVG','MAX')
 
 3. Evolução histórica de Contratações:
-** Análise de dafra por ano de adminissão ('YEAR','ORDER BY ASC')
+** Análise de safra por ano de admissão ('YEAR','ORDER BY ASC')
 
 4. Top 10 Maiores salários 
 ** Ranking executivo de auditoria ('CONCAT','ORDER BY DESC','LIMIT')

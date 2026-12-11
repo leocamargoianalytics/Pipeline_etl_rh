@@ -37,3 +37,13 @@ SELECT
 FROM funcionarios
 ORDER BY salario DESC
 LIMIT 10;
+
+SELECT
+    nome,
+    sobrenome,
+    cargo,
+    salario,
+    departamento
+FROM funcionarios
+WHERE salario > 10000
+ORDER BY nome ASC;
