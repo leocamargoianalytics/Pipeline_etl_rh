@@ -69,3 +69,26 @@ ORDER BY saldo_orcamento ASC;
 
 SELECT * FROM vw_orcado_realizado_rh
 ORDER BY saldo_orcamento ASC;
+
+-- Consulta 4 (Missão 4): Ranking de Estouro e Participação (%) na Folha com Window Functions
+SELECT
+    RANK() OVER (ORDER BY saldo_orcamento ASC) AS ranking_atencao,
+    departamento,
+    folha_realizada,
+    orcamento_aprovado,
+    saldo_orcamento,
+    ROUND((folha_realizada / SUM(folha_realizada) OVER ()) * 100, 2) AS pct_folha_total,
+    status_orcamento
+FROM vw_orcado_realizado_rh
+ORDER BY ranking_atencao ASC;
+
+-- Consulta 5 (Missão 4): Ranking Particionado por Status (PARTITION BY)
+SELECT
+    status_orcamento,
+    RANK() OVER (PARTITION BY status_orcamento ORDER BY saldo_orcamento ASC) AS ranking_no_grupo,
+    departamento,
+    folha_realizada,
+    orcamento_aprovado,
+    saldo_orcamento
+FROM vw_orcado_realizado_rh
+ORDER BY status_orcamento DESC, ranking_no_grupo ASC;
