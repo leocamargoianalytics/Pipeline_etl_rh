@@ -47,3 +47,22 @@ SELECT
 FROM funcionarios
 WHERE salario > 10000
 ORDER BY nome ASC;
+
+-- Trazenda a Análise Executiva de FP&A de Orçado vs Realizado por Departamento
+SELECT
+    f.id_departamento,
+    f.departamento,
+    COUNT(f.id_funcionario) AS headcount,
+    o.orcamento_mensal AS orcado,
+    ROUND(SUM(f.salario),2) AS realizado,
+    ROUND(o.orcamento_mensal - SUM(f.salario),2) AS saldo_orcamento,
+    CASE
+        WHEN SUM(f.salario) > o.orcamento_mensal THEN 'Estouro de Orçamento'
+        ELSE 'Dentro do Orçamento'
+        END AS status_orcamento
+FROM funcionarios f
+LEFT JOIN orcamento_departamentos o
+
+    ON f.id_departamento = o.id_departamento
+GROUP BY f.id_departamento, f.departamento, o.orcamento_mensal
+ORDER BY saldo_orcamento ASC;
