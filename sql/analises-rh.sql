@@ -92,3 +92,32 @@ SELECT
     saldo_orcamento
 FROM vw_orcado_realizado_rh
 ORDER BY status_orcamento DESC, ranking_no_grupo ASC;
+
+DESCRIBE funcionarios;
+DESCRIBE orcamento_departamentos;
+SELECT 
+    o.id_departamento,
+    o.departamento,
+    o.orcamento_mensal,
+    COALESCE(SUM(f.salario), 0) AS realizado_mensal
+FROM orcamento_departamentos o
+LEFT JOIN funcionarios f ON o.id_departamento = f.id_departamento
+GROUP BY o.id_departamento, o.departamento, o.orcamento_mensal
+
+UNION
+SELECT
+    f.id_departamento,
+    f.departamento,
+    COALESCE(o.orcamento_mensal, 0) AS orcamento_mensal,
+    SUM(f.salario) AS realizado_mensal
+FROM orcamento_departamentos o
+RIGHT JOIN funcionarios f ON o.id_departamento = f.id_departamento
+GROUP BY f.id_departamento, f.departamento, o.orcamento_mensal;
+
+UPDATE orcamento_departamentos
+SET departamento = TRIM(departamento)
+WHERE id_departamento = 2;
+
+ALTER TABLE funcionarios
+ADD CONSTRAINT fk_func_departamento
+FOREIGN KEY (id_departamento) REFERENCES orcamento_departamentos(id_departamento);
